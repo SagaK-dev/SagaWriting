@@ -1,0 +1,8 @@
+*.pdf
+*.ttf
+*.otf
+*.ttc
+__pycache__/
+.venv/
+dist/
+quick/
