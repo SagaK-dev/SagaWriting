@@ -34,3 +34,12 @@ Local generator Git blob: `da900d263ad638c208f2d8b2ea3676302e87c7ae`
 - Verify source handwriting rights and include original Noto copyright/OFL before any redistribution.
 
 Next: independently validate Joyo set; visually review and approve extraction samples; normalize stroke weight and size; audit metrics and test on Windows.
+
+## v0.3 Latin replacement — local verification
+
+- Photo SHA-256: `ac2a292212cbc901ae637b6e480c5dff01dbaa7b8dde82924eafcfe17c63f623`
+- Input TTF SHA-256: `3e56eb1fd967017421780d477499c0e271682050ccfbc78ab7fd9ec66eefcb6c`
+- Output TTF SHA-256: `3743cbd4731ac9f07febd51c4665ab6ea78a7a406c8c8c577f029f6d718666fd`
+- Mapping count: 28,069; replaced exactly 52 Latin glyphs; other outlines and advance metrics unchanged; all replacement contours nonempty.
+- Pillow rendered uppercase, lowercase, pangram, mixed Japanese/numeric samples. Fine-stroke breaks and uneven weight remain visible. No claim of exhaustive visual review.
+- Native OS installation: NOT_RUN. Full joyo independent audit unchanged.
