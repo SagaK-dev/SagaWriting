@@ -6,3 +6,9 @@ __pycache__/
 .venv/
 dist/
 quick/
+
+# Private handwriting reference photographs
+*.jpeg
+*.jpg
+*.JPEG
+*.JPG
