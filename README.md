@@ -1,17 +1,30 @@
 # SagaWriting
 
-日本語手書き風フォントの試作プロジェクト。添付の理科過去問PDFの手書き部分だけを参照し、手書きのない文字は Noto Sans CJK JP の輪郭を変形して補う。本人の未観測筆跡を再現したものではない。
+日本語手書き風フォントの試作。PDFの手書き候補45字を抽出し、それ以外は Noto Sans CJK JP の輪郭を決定的に変形する。本人の未観測筆跡を再現したものではない。
 
-## 実行 (Python 3.10+)
+## v0.2 — 全字種生成 (Python 3.11+)
+
 ```sh
 python -m pip install -r requirements.txt
-python build.py /path/to/kosen_kakomn_science.pdf --base /path/to/NotoSansCJK-Regular.ttc --quick
-python build.py /path/to/kosen_kakomn_science.pdf --base /path/to/NotoSansCJK-Regular.ttc
+python build_v2.py /path/to/kosen_kakomn_science.pdf --base /path/to/NotoSansCJK-Regular.ttc
 ```
-Windowsでは各パスを引用符で囲む。Noto Sans CJK JP Regular の TTC は index 0（単独 OTF も index 0）。公式配布元: https://github.com/notofonts/noto-cjk/tree/main/Sans
 
-出力先 dist/: SagaWriting-Regular.ttf、coverage.json、preview.png。--quick は動作確認用で全字種を含まない。通常版はベースに存在する BMP CJK 統合漢字・拡張A、かな、英数字、記号を対象にする。常用漢字2136字の公式一覧による独立照合は未実施。全字形の目視検査も未実施。
+Noto Sans CJK JP の CFF TTC/OTF を使用する。TTC の JP index は通常0。Windowsではパスに空白があれば引用符で囲む。公式配布元: https://github.com/notofonts/noto-cjk/tree/main/Sans
 
-元PDFは公開リポジトリに含めない。座標はPDFの該当版専用。coverage.jsonには出典ページと座標、直接抽出・推定の内訳、ハッシュを記録する。元PDFや生成した文字データを公開する前に利用権限を確認すること。派生フォントを再配布するときは Noto の SIL OFL 1.1 と著作権表示を同梱し、予約フォント名を使用しないこと。公式ライセンス: https://github.com/notofonts/noto-cjk/blob/main/Sans/LICENSE
+出力: dist/SagaWriting-Regular.ttf、coverage.json、preview.png。v0.1 の画像ベース試作は build.py --quick で利用可能。
 
-現段階は prototype 0.1。文字の切れ、太さ、字間や漢字の細部に改善余地がある。全漢字の生成完了と実OSへのインストールは未検証。
+### 常用漢字の独立照合
+
+文化庁の平成22年常用漢字表に対応する2136字のUTF-8テキストを用意し、重複や異体字を確認してから以下を実行する。
+
+```sh
+python build_v2.py /path/to/kosen_kakomn_science.pdf --base /path/to/NotoSansCJK-Regular.ttc --joyo joyo.txt
+```
+
+リストは2136個の異なる漢字（連続または空白区切り）であること。リストを省略すると NOT_CHECKED。PASS は入力リストと cmap の照合成功を意味し、リストの公式性や各字形の正しさを保証しない。文化庁索引: https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/kanji/joyokanjisakuin/
+
+### ローカル試験結果
+
+28,069 Unicode マッピング、直接抽出候補45、ベクター補完28,024。必須文字欠落0、意図しない空輪郭0。元PDFの筆跡候補は目視確認が必要で、混在する太さや形の差が残る。常用漢字一覧との独立照合、全字目視、Windowsインストールは未実施。詳細は STATUS.md。
+
+元PDF・生成フォントを公開リポジトリには置かない。座標はPDFの該当版専用。元PDFや文字データの公開前に権利を確認すること。Noto派生フォントの再配布時は、元の著作権表示と SIL OFL 1.1 全文を同梱し、予約フォント名を使用しないこと。公式ライセンス: https://github.com/notofonts/noto-cjk/blob/main/Sans/LICENSE
