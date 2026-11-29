@@ -28,3 +28,13 @@ python build_v2.py /path/to/kosen_kakomn_science.pdf --base /path/to/NotoSansCJK
 28,069 Unicode マッピング、直接抽出候補45、ベクター補完28,024。必須文字欠落0、意図しない空輪郭0。元PDFの筆跡候補は目視確認が必要で、混在する太さや形の差が残る。常用漢字一覧との独立照合、全字目視、Windowsインストールは未実施。詳細は STATUS.md。
 
 元PDF・生成フォントを公開リポジトリには置かない。座標はPDFの該当版専用。元PDFや文字データの公開前に権利を確認すること。Noto派生フォントの再配布時は、元の著作権表示と SIL OFL 1.1 全文を同梱し、予約フォント名を使用しないこと。公式ライセンス: https://github.com/notofonts/noto-cjk/blob/main/Sans/LICENSE
+
+## v0.3 — 実筆英字52字
+
+v0.2のTTFを生成した後、今回の赤ペンの写真（大文字1行・小文字1行）をローカルで指定する。
+
+```sh
+python replace_latin.py /path/to/alphabet.jpeg --base dist/SagaWriting-Regular.ttf --out dist/v03/SagaWriting-Regular.ttf
+```
+
+写真専用の切り出し座標を使い、赤インクを抽出してA–Z・a–zの輪郭と字幅だけを置換する。28,069マッピングを維持し、英字52字以外の輪郭・字幅が変わらないことを再読み込みで検証済み。出力と同じ場所に検証JSONと latin-preview.png を生成する。細線のかすれ・太さや字間の均一性には改善余地があり、OSへのインストールは未検証。元写真とフォント本体は公開しない。
