@@ -61,3 +61,14 @@ Next: independently validate Joyo set; visually review and approve extraction sa
 - Local script Git blob: `8039da8a7fa2593766d79e8380fa4af13f8375ed`
 - 46 direct katakana + 40 derived (23 voiced, 5 semi-voiced, 12 small). Exactly 86 glyphs changed. All replacement outlines nonempty; other compiled outlines and horizontal metrics unchanged; cmap unchanged (28069).
 - Pillow preview rendered and visually inspected. Uneven stroke weight, raster-derived roughness and synthetic diacritics remain. Long-vowel mark, middle dot and halfwidth katakana are unchanged. Independent Joyo audit and native OS installation remain unverified.
+
+## v0.6 numerals and symbols — local verification
+
+- Photo SHA-256: `61aac6e14d5d5ba9f46ca7005a2e8c692077e52b20dfec4b667d39348ea30b0d`
+- Input TTF SHA-256: `c966d7923ed483584c5c0d4a6e1047aa4b83044ed9aaec946ec4748d604a2ad6`
+- Output TTF SHA-256: `cac570bafa9f86e3462712cb7259a4c5f2efe4a06d8a6c6f133e9022a6be0ce0`
+- Local script Git blob: `672164240c4ff3b921cc4b95d260cfd76575a39c`
+- Direct candidates 40; width variants 26; existing glyphs changed 58; added codepoints 8 (U+2103, U+2190, U+2191, U+2193, U+00B1, U+221A, U+2266, U+2267).
+- Reopened TTF: 28,077 mappings; all 66 target outlines nonempty; existing mappings preserved; all other compiled outlines and horizontal metrics unchanged.
+- Pillow preview rendered and inspected. Some symbols are thicker than the Latin letters. Positioning and width are heuristic. Arithmetic row fourth mark excluded because identity is uncertain; U+00F7 unchanged. Existing precomposed kana with diacritics unchanged.
+- Native OS installation, mathematical layout, combining marks, and independent Joyo verification remain unverified.
