@@ -38,3 +38,13 @@ python replace_latin.py /path/to/alphabet.jpeg --base dist/SagaWriting-Regular.t
 ```
 
 写真専用の切り出し座標を使い、赤インクを抽出してA–Z・a–zの輪郭と字幅だけを置換する。28,069マッピングを維持し、英字52字以外の輪郭・字幅が変わらないことを再読み込みで検証済み。出力と同じ場所に検証JSONと latin-preview.png を生成する。細線のかすれ・太さや字間の均一性には改善余地があり、OSへのインストールは未検証。元写真とフォント本体は公開しない。
+
+## v0.4 — 実筆ひらがな46字と派生36字
+
+v0.3 の生成済みTTFを入力に、今回のひらがな写真を指定する。
+
+```sh
+python replace_hiragana.py /path/to/hiragana.jpeg --base dist/v03/SagaWriting-Regular.ttf --out dist/v04/SagaWriting-Regular.ttf
+```
+
+写真専用座標で赤インクを抽出し、局所的な色差と輪郭平滑化を用いて影やかすれに対処する。書き直し跡は切り出し範囲外。基本46字と濁音21字・半濁音5字・小書き10字を置換する。派生36字の記号・サイズは推定。28,069マッピングを維持し、82字以外の輪郭と横方向字幅は不変。元写真や生成フォントは公開しない。個別字形の完全な正確性、線幅統一、OSインストールは未確認。
