@@ -43,3 +43,12 @@ Next: independently validate Joyo set; visually review and approve extraction sa
 - Mapping count: 28,069; replaced exactly 52 Latin glyphs; other outlines and advance metrics unchanged; all replacement contours nonempty.
 - Pillow rendered uppercase, lowercase, pangram, mixed Japanese/numeric samples. Fine-stroke breaks and uneven weight remain visible. No claim of exhaustive visual review.
 - Native OS installation: NOT_RUN. Full joyo independent audit unchanged.
+
+## v0.4 hiragana — local verification
+
+- Reference photo SHA-256: `8b77b8b77639ec44a62aaa3530491882e68bca81c765e83ea6565104310aedaa`
+- Input font SHA-256: `3743cbd4731ac9f07febd51c4665ab6ea78a7a406c8c8c577f029f6d718666fd`
+- Output font SHA-256: `5977c4368efca9894ec1097c32d88b451656f811cad3903ffbb31ed11c86fc47`
+- Local script Git blob: `9ce72fdcecf44152c258be5fe7c1e11015673e5f`
+- 46 direct hiragana, 36 derived (21 voiced, 5 semi-voiced, 10 small); exactly 82 glyphs changed; cmap unchanged (28069); all 82 outlines nonempty; all other compiled outlines and horizontal metrics unchanged.
+- Preview rendered and visually inspected; stroke width and contour fidelity remain imperfect, dakuten and handakuten are synthetic. Decomposed combining marks, native OS installation and independent Joyo coverage audit remain unverified.
