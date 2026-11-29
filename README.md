@@ -68,3 +68,13 @@ python replace_symbols.py /path/to/symbols.jpeg --base dist/v05/SagaWriting-Regu
 ```
 
 実筆40字と全角・半角派生26字を生成。既存58字を更新し、℃・←・↑・↓・±・√・≦・≧の8字を追加（合計28,077 Unicode マッピング）。数字は等幅、記号の高さ・位置は用途別に設定。写真3段目の4番目の記号は判別が難しいため除外し、÷の既存字形は維持する。濁点・半濁点は独立記号のみ更新し、既存の濁音・半濁音の合成字形は変更しない。結合記号、数学組版、OSインストールは未検証。元写真・フォント本体は公開しない。
+
+## v0.7 — 原本照合と字形修正
+
+v0.6のTTF、元PDF、英字・ひらがな・カタカナ・数字記号の写真4枚を使用する。Noto Sans CJK JP の元フォントも必要。
+
+```sh
+python audit_v07.py --latin alphabet.jpeg --hiragana hiragana.jpeg --katakana katakana.jpeg --symbols symbols.jpeg --pdf kosen_kakomn_science.pdf --prior dist/v06/SagaWriting-Regular.ttf --noto NotoSansCJK-Regular.ttc --out dist/v07
+```
+
+184字の写真直接抽出を局所色差・輪郭再抽出で改善。実筆の濁点・半濁点を利用して派生字を再生成。PDF由来で残存していた17漢字のうち9字を再切り出し、8字（天体細胞塩酸計算）は隣接文字の混入や欠損を避けるためNoto由来の推定字形に戻す。合計303字を更新し、28,077マッピングを維持。audit.json に入力と出力のハッシュ、文字ごとの直接抽出・派生・推定区分と座標を記録。comparison.png に旧版と新版を並べる。全150ページの追加筆跡探索、常用漢字独立照合、Windows等のネイティブ検証は未実施。PDF候補9字の完全性は保証しない。元資料とフォント本体は公開しない。
