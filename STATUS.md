@@ -72,3 +72,13 @@ Next: independently validate Joyo set; visually review and approve extraction sa
 - Reopened TTF: 28,077 mappings; all 66 target outlines nonempty; existing mappings preserved; all other compiled outlines and horizontal metrics unchanged.
 - Pillow preview rendered and inspected. Some symbols are thicker than the Latin letters. Positioning and width are heuristic. Arithmetic row fourth mark excluded because identity is uncertain; U+00F7 unchanged. Existing precomposed kana with diacritics unchanged.
 - Native OS installation, mathematical layout, combining marks, and independent Joyo verification remain unverified.
+
+## v0.7 source audit — local verification
+
+- Original four photos and PDF crops recorded by v0.2–v0.6 were re-opened and compared with rendered v0.6 glyphs.
+- All 184 photo-direct glyphs were retraced. 102 photo-derived glyphs were regenerated (including photographed diacritics). Nine surviving PDF candidates were retraced and eight uncertain PDF kanji replaced with clearly labelled inferred Noto outlines.
+- Exactly 303 compiled outlines or horizontal metrics changed. All targets have nonempty outlines; cmap remains identical (28,077). All other glyphs and horizontal metrics preserved.
+- Local generator Git blob: `be877f762cc6d2d16b97970086dd571e8216638c`
+- Input TTF SHA-256: `cac570bafa9f86e3462712cb7259a4c5f2efe4a06d8a6c6f133e9022a6be0ce0`
+- Output TTF SHA-256: `8d25e1261f267d6e1be58cfa164ffabcb255e742bf813f097543ebbb3d673660`
+- Remaining limitations: not a learned model of the user's unwritten characters; possible imperfections in the nine PDF candidates, fine strokes and spacing; division-sign ambiguity remains excluded. Exhaustive PDF search for additional examples, independent Joyo audit, native OS installation, and combining mark layout are NOT_RUN. Visual checks are not formal all-glyph approval.
