@@ -82,3 +82,12 @@ Next: independently validate Joyo set; visually review and approve extraction sa
 - Input TTF SHA-256: `cac570bafa9f86e3462712cb7259a4c5f2efe4a06d8a6c6f133e9022a6be0ce0`
 - Output TTF SHA-256: `8d25e1261f267d6e1be58cfa164ffabcb255e742bf813f097543ebbb3d673660`
 - Remaining limitations: not a learned model of the user's unwritten characters; possible imperfections in the nine PDF candidates, fine strokes and spacing; division-sign ambiguity remains excluded. Exhaustive PDF search for additional examples, independent Joyo audit, native OS installation, and combining mark layout are NOT_RUN. Visual checks are not formal all-glyph approval.
+
+## v0.8 kanji reference — local verification
+
+- Photo SHA-256: `36b4a79a0c269785d90ffc4eeb17b1a8f7b52811b8e12bffd34f863cd06b2b0f`
+- Prior TTF SHA-256: `8d25e1261f267d6e1be58cfa164ffabcb255e742bf813f097543ebbb3d673660`
+- Output TTF SHA-256: `1b61c7b6b02e88e3ce88d9b48deed348171b96ba070516daf78879f2525f5f0d`
+- Local script Git blob: `7dab6e26c7c78082747067c51ff2b82fa73fe025`
+- 59 photo-direct kanji, 33 component-inferred kanji. Exactly 92 changed glyphs/metrics; nonempty outlines and unchanged 28,077 cmap verified; other glyphs unchanged.
+- Preview inspected; 白 and 王 crop boundaries corrected before final build. Bottom-left ambiguous glyph omitted. Component layout uses simple anisotropic transforms; not a learned handwriting model. Fine stroke fidelity, Joyo independent comparison, additional PDF search and native installation remain unverified.
