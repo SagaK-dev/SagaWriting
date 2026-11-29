@@ -52,3 +52,12 @@ Next: independently validate Joyo set; visually review and approve extraction sa
 - Local script Git blob: `9ce72fdcecf44152c258be5fe7c1e11015673e5f`
 - 46 direct hiragana, 36 derived (21 voiced, 5 semi-voiced, 10 small); exactly 82 glyphs changed; cmap unchanged (28069); all 82 outlines nonempty; all other compiled outlines and horizontal metrics unchanged.
 - Preview rendered and visually inspected; stroke width and contour fidelity remain imperfect, dakuten and handakuten are synthetic. Decomposed combining marks, native OS installation and independent Joyo coverage audit remain unverified.
+
+## v0.5 katakana — local verification
+
+- Photo SHA-256: `dd235cd6d391e61f723c06b800395ffaef7b523eb7915eb435d20ed6d1fe7870`
+- Input TTF SHA-256: `5977c4368efca9894ec1097c32d88b451656f811cad3903ffbb31ed11c86fc47`
+- Output TTF SHA-256: `c966d7923ed483584c5c0d4a6e1047aa4b83044ed9aaec946ec4748d604a2ad6`
+- Local script Git blob: `8039da8a7fa2593766d79e8380fa4af13f8375ed`
+- 46 direct katakana + 40 derived (23 voiced, 5 semi-voiced, 12 small). Exactly 86 glyphs changed. All replacement outlines nonempty; other compiled outlines and horizontal metrics unchanged; cmap unchanged (28069).
+- Pillow preview rendered and visually inspected. Uneven stroke weight, raster-derived roughness and synthetic diacritics remain. Long-vowel mark, middle dot and halfwidth katakana are unchanged. Independent Joyo audit and native OS installation remain unverified.
