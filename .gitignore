@@ -12,3 +12,13 @@ quick/
 *.jpg
 *.JPEG
 *.JPG
+
+# Lossless source scans and generated handwriting previews (including custom output directories)
+*.png
+*.PNG
+*.webp
+*.WEBP
+*.tif
+*.TIF
+*.tiff
+*.TIFF
