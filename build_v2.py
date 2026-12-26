@@ -8,7 +8,7 @@ from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
-from build import extract, outline, page_rgb
+from build import extract, outline, page_rgb, ensure_distinct_outputs
 
 REQUIRED = set(range(32,127)) | set(range(0x3041,0x3097)) | set(range(0x30A1,0x30FB)) | {0x3000,0x3001,0x3002,0x30FC,0x2212,0xD7,0xF7,0x2192}
 WANTED = REQUIRED | set(range(0x3000,0x3100)) | set(range(0xFF01,0xFFA0)) | set(range(0x4E00,0xA000)) | set(range(0x3400,0x4DC0))
@@ -33,6 +33,7 @@ def vector_glyph(gs,name,cp,upem):
     return g,(aw,min(p[0] for p in pts))
 
 def generate(pdf,base,index,out,joyo=None):
+    ensure_distinct_outputs((pdf,base,joyo), (out/'SagaWriting-Regular.ttf',out/'coverage.json',out/'preview.png'))
     with fitz.open(pdf) as doc:
         samples,meta=extract(doc); page_rgb.cache_clear()
     source=TTFont(base,fontNumber=index)
