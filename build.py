@@ -89,7 +89,20 @@ def outline(mask,ch,direct,face):
     glyph=pen.glyph()
     return glyph,(aw,min((p[0] for p in glyph.coordinates),default=0) if glyph.numberOfContours else 0)
 
+def ensure_distinct_outputs(inputs, outputs):
+    """Reject output aliases before any output file can be opened."""
+    sources = [Path(path) for path in inputs if path is not None]
+    destinations = [Path(path) for path in outputs]
+    for index, target in enumerate(destinations):
+        for other in sources + destinations[:index]:
+            if target.resolve() == other.resolve() or (
+                target.exists() and other.exists() and target.samefile(other)
+            ):
+                raise ValueError(f'Output aliases an input or another output: {target}')
+
+
 def build(pdf,base,index,out,quick=False):
+    ensure_distinct_outputs((pdf,base), (out/'SagaWriting-Regular.ttf',out/'coverage.json',out/'preview.png'))
     with fitz.open(pdf) as doc:
         samples,meta=extract(doc)
         page_rgb.cache_clear()

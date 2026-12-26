@@ -1,14 +1,19 @@
-*.pdf
-*.ttf
-*.otf
-*.ttc
+# Private source PDFs and font files (any extension case)
+*.[pP][dD][fF]
+*.[tT][tT][fF]
+*.[oO][tT][fF]
+*.[tT][tT][cC]
 __pycache__/
 .venv/
 dist/
 quick/
 
 # Private handwriting reference photographs
-*.jpeg
-*.jpg
-*.JPEG
-*.JPG
+*.[jJ][pP][eE][gG]
+*.[jJ][pP][gG]
+
+# Lossless source scans and generated handwriting previews (including custom output directories)
+*.[pP][nN][gG]
+*.[wW][eE][bB][pP]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
